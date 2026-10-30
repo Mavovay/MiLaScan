@@ -1,6 +1,8 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+)
 
 func runCheck[T any](v T, err error) T {
 	if err != nil {
@@ -15,9 +17,12 @@ func main() {
 	localDevice := runCheck(lookupIP(ipNet))
 	// devDetails := runCheck(sendArp(localDevice))
 	iteratePing := runCheck(pingIterate(localDevice))
-	sendMDNS()
+	mdnsDiscovery := runCheck(sendMDNS())
+	deviceIface := runCheck(getDeviceInterface())
 
 	fmt.Println("Available Host :", localDevice)
 	// fmt.Println("Local Network Device : ", "\n", devDetails)
 	fmt.Println("Ping Results : ", iteratePing)
+	fmt.Println("Interface : ", deviceIface)
+	fmt.Println("MDNS Discovery : ", mdnsDiscovery)
 }
