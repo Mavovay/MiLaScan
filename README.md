@@ -1,5 +1,5 @@
 ```
-![MiLaScan logo](images/logo.png)
+![MiLaScan logo](https://codeberg.org/Moorevy/MiLaScan/raw/branch/main/images/logo.png)
 ```
 
 # MiLaScan
