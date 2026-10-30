@@ -1,5 +1,5 @@
 ```
-![MiLaScan logo](images/logo.png "MiLaScan")
+![MiLaScan logo](images/logo.png)
 ```
 
 # MiLaScan
