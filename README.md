@@ -1,5 +1,5 @@
 ```
-![alt text](https://github.com/[Moorevy]/[MiLaScan]/blob/[main]/logo.jpg?raw=true)
+![SiLoScan logo](logo.png)
 ```
 
 # MiLaScan
