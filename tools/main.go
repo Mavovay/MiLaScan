@@ -15,14 +15,11 @@ func main() {
 	ip := runCheck(getLocalIP())
 	ipNet := runCheck(getDeviceDetails(ip))
 	localDevice := runCheck(lookupIP(ipNet))
-	// devDetails := runCheck(sendArp(localDevice))
 	iteratePing := runCheck(pingIterate(localDevice))
-	mdnsDiscovery := runCheck(sendMDNS())
 	deviceIface := runCheck(getDeviceInterface())
+	portActive := runCheck(scanPort(iteratePing))
 
-	fmt.Println("Available Host :", localDevice)
-	// fmt.Println("Local Network Device : ", "\n", devDetails)
 	fmt.Println("Ping Results : ", iteratePing)
 	fmt.Println("Interface : ", deviceIface)
-	fmt.Println("MDNS Discovery : ", mdnsDiscovery)
+	fmt.Println("Results active : ", portActive)
 }
