@@ -1,22 +1,20 @@
 package main
 
 import (
-	"fmt"
 	"net"
 	"sync"
 	"time"
 )
 
 func lookupIP(ip *net.IPNet) (device []string, err error) {
-	subnetPool := 50
+	ones, bits := ip.Mask.Size()
+	hostbits := bits - ones
+	total := 1 << hostbits
+
 	deviceIP := ip.IP.To4()
 	base := deviceIP.Mask(ip.Mask)
 
-	if deviceIP == nil || len(ip.Mask) != 4 {
-		return nil, fmt.Errorf("not ipv4")
-	}
-
-	for i := 1; i <= subnetPool; i++ {
+	for i := 1; i <= total; i++ {
 		last := int(base[3]) + i
 		if last > 255 {
 			break
@@ -28,10 +26,6 @@ func lookupIP(ip *net.IPNet) (device []string, err error) {
 
 		if !ip.Contains(addr) {
 			break
-		}
-
-		if addr.Equal(deviceIP) {
-			continue
 		}
 
 		device = append(device, addr.String())

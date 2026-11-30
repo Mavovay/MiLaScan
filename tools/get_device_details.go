@@ -7,7 +7,9 @@ import (
 	"github.com/jackpal/gateway"
 )
 
+// Discover local device for outbound traffic
 func getLocalIP() (net.IP, error) {
+	// Get local device interface and source address
 	connection, err := net.Dial("udp", "8.8.8.8:80")
 	if err != nil {
 		return nil, err
@@ -43,6 +45,7 @@ func getDeviceDetails(ip net.IP) (IpNet *net.IPNet, err error) {
 	return nil, fmt.Errorf("no interface found with IP %s", ip)
 }
 
+// Get device gateway
 func getDeviceGateway() (net.IP, error) {
 	gateway, err := gateway.DiscoverGateway()
 	if err != nil {
@@ -52,6 +55,7 @@ func getDeviceGateway() (net.IP, error) {
 	}
 }
 
+// Get deive interface
 func getDeviceInterface() (deviceInt any, err error) {
 	interfaces, err := net.Interfaces()
 	if err != nil {
